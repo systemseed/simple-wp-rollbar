@@ -127,10 +127,10 @@ if ( did_action( 'muplugins_loaded' ) ) {
  */
 function simple_wp_rollbar_register_admin_page(): void {
 	add_options_page(
-		__( 'Rollbar Integration', 'systemseed-rollbar' ),
-		__( 'Rollbar Diagnostics', 'systemseed-rollbar' ),
+		__( 'Rollbar Integration', 'simple-wp-rollbar' ),
+		__( 'Rollbar Diagnostics', 'simple-wp-rollbar' ),
 		'manage_options',
-		'systemseed-rollbar',
+		'simple-wp-rollbar',
 		'simple_wp_rollbar_render_admin_page'
 	);
 }
@@ -142,7 +142,7 @@ add_action( 'admin_menu', 'simple_wp_rollbar_register_admin_page' );
  */
 function simple_wp_rollbar_render_admin_page(): void {
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_die( esc_html__( 'You do not have permission to access this page.', 'systemseed-rollbar' ) );
+		wp_die( esc_html__( 'You do not have permission to access this page.', 'simple-wp-rollbar' ) );
 	}
 
 	// Flags to help with later rendering.
@@ -164,14 +164,14 @@ function simple_wp_rollbar_render_admin_page(): void {
 				add_settings_error(
 					'simple_wp_rollbar',
 					'simple_wp_rollbar_test_php_missing',
-					__( 'Cannot send PHP test message because the Rollbar server access token is not configured.', 'systemseed-rollbar' ),
+					__( 'Cannot send PHP test message because the Rollbar server access token is not configured.', 'simple-wp-rollbar' ),
 					'error'
 				);
 			} elseif ( ! class_exists( Rollbar::class ) ) {
 				add_settings_error(
 					'simple_wp_rollbar',
 					'simple_wp_rollbar_test_php_missing_sdk',
-					__( 'Cannot send PHP test message because the Rollbar PHP SDK is unavailable.', 'systemseed-rollbar' ),
+					__( 'Cannot send PHP test message because the Rollbar PHP SDK is unavailable.', 'simple-wp-rollbar' ),
 					'error'
 				);
 			} else {
@@ -181,7 +181,7 @@ function simple_wp_rollbar_render_admin_page(): void {
 					add_settings_error(
 						'simple_wp_rollbar',
 						'simple_wp_rollbar_test_php_success',
-						__( 'PHP test message sent to Rollbar. Check your Rollbar project for delivery.', 'systemseed-rollbar' ),
+						__( 'PHP test message sent to Rollbar. Check your Rollbar project for delivery.', 'simple-wp-rollbar' ),
 						'updated'
 					);
 				} catch ( Throwable $throwable ) {
@@ -190,7 +190,7 @@ function simple_wp_rollbar_render_admin_page(): void {
 						'simple_wp_rollbar_test_php_exception',
 						sprintf(
 							'%s %s',
-							__( 'Failed to send PHP test message:', 'systemseed-rollbar' ),
+							__( 'Failed to send PHP test message:', 'simple-wp-rollbar' ),
 							esc_html( $throwable->getMessage() )
 						),
 						'error'
@@ -206,7 +206,7 @@ function simple_wp_rollbar_render_admin_page(): void {
 				add_settings_error(
 					'simple_wp_rollbar',
 					'simple_wp_rollbar_test_browser_missing',
-					__( 'Cannot send browser test message because the Rollbar client access token is not configured.', 'systemseed-rollbar' ),
+					__( 'Cannot send browser test message because the Rollbar client access token is not configured.', 'simple-wp-rollbar' ),
 					'error'
 				);
 			} else {
@@ -215,7 +215,7 @@ function simple_wp_rollbar_render_admin_page(): void {
 				add_settings_error(
 					'simple_wp_rollbar',
 					'simple_wp_rollbar_test_browser_success',
-					__( 'Browser test message queued. It will fire once the page finishes loading.', 'systemseed-rollbar' ),
+					__( 'Browser test message queued. It will fire once the page finishes loading.', 'simple-wp-rollbar' ),
 					'updated'
 				);
 			}
@@ -228,7 +228,7 @@ function simple_wp_rollbar_render_admin_page(): void {
 		esc_html(
 			sprintf(
 			/* translators: %s: the current environment. */
-				__( 'The current environment is %s.', 'systemseed-rollbar' ),
+				__( 'The current environment is %s.', 'simple-wp-rollbar' ),
 				env( 'APPLICATION_MODE' )
 			)
 		)
@@ -242,12 +242,12 @@ function simple_wp_rollbar_render_admin_page(): void {
 		$missing_tokens = array();
 
 		if ( ! $has_server ) {
-			$missing_tokens[]      = __( 'ROLLBAR_SERVER_ACCESS_TOKEN', 'systemseed-rollbar' );
+			$missing_tokens[]      = __( 'ROLLBAR_SERVER_ACCESS_TOKEN', 'simple-wp-rollbar' );
 			$php_submit_attributes = array( 'disabled' => true );
 		}
 
 		if ( ! $has_client ) {
-			$missing_tokens[]          = __( 'ROLLBAR_CLIENT_ACCESS_TOKEN', 'systemseed-rollbar' );
+			$missing_tokens[]          = __( 'ROLLBAR_CLIENT_ACCESS_TOKEN', 'simple-wp-rollbar' );
 			$browser_submit_attributes = array( 'disabled' => true );
 		}
 
@@ -256,7 +256,7 @@ function simple_wp_rollbar_render_admin_page(): void {
 			esc_html(
 				sprintf(
 					/* translators: %s: comma separated list of environment variables. */
-					__( 'Missing environment variables: %s. Test calls will fail until they are set.', 'systemseed-rollbar' ),
+					__( 'Missing environment variables: %s. Test calls will fail until they are set.', 'simple-wp-rollbar' ),
 					implode( ', ', $missing_tokens )
 				)
 			)
@@ -268,20 +268,20 @@ function simple_wp_rollbar_render_admin_page(): void {
 
 	?>
 	<div class="wrap">
-		<h1><?php esc_html_e( 'Rollbar Diagnostics', 'systemseed-rollbar' ); ?></h1>
-		<p><?php esc_html_e( 'Use the buttons below to send quick test messages to Rollbar and confirm both the PHP SDK and browser snippet are functioning.', 'systemseed-rollbar' ); ?></p>
+		<h1><?php esc_html_e( 'Rollbar Diagnostics', 'simple-wp-rollbar' ); ?></h1>
+		<p><?php esc_html_e( 'Use the buttons below to send quick test messages to Rollbar and confirm both the PHP SDK and browser snippet are functioning.', 'simple-wp-rollbar' ); ?></p>
 
 		<div class="systemseed-rollbar-actions">
 			<form method="post">
 				<?php wp_nonce_field( 'simple_wp_rollbar_test_php' ); ?>
 				<input type="hidden" name="simple_wp_rollbar_action" value="test_php" />
-				<?php submit_button( __( 'Test Rollbar PHP', 'systemseed-rollbar' ), 'primary', 'submit', false, $php_submit_attributes ); ?>
+				<?php submit_button( __( 'Test Rollbar PHP', 'simple-wp-rollbar' ), 'primary', 'submit', false, $php_submit_attributes ); ?>
 			</form>
 
 			<form method="post" style="margin-top: 1em;">
 				<?php wp_nonce_field( 'simple_wp_rollbar_test_browser' ); ?>
 				<input type="hidden" name="simple_wp_rollbar_action" value="test_browser" />
-				<?php submit_button( __( 'Test Rollbar Browser JS', 'systemseed-rollbar' ), 'secondary', 'submit', false, $browser_submit_attributes ); ?>
+				<?php submit_button( __( 'Test Rollbar Browser JS', 'simple-wp-rollbar' ), 'secondary', 'submit', false, $browser_submit_attributes ); ?>
 			</form>
 		</div>
 	</div>

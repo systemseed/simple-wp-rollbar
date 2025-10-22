@@ -1,10 +1,10 @@
 # Simple WP Rollbar#
 Contributors: leopitt
 Tags: rollbar
-Requires at least: 4.6
+Requires at least: 6.8
 Tested up to: 6.8
 Requires PHP: 8.3
-Stable tag: 1.0
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
